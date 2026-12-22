@@ -22,7 +22,6 @@ export function Footer() {
           <ul className="space-y-2 text-lunar/90">
             <li>{display(company.address)}</li>
             <li>Telefone: {display(company.phone)}</li>
-            <li>Horários: {display(company.hours)}</li>
             <li><a href={company.instagram} target="_blank" rel="noopener noreferrer" className="underline underline-offset-4 hover:text-solar">Instagram @mimasfest</a></li>
           </ul>
         </div>

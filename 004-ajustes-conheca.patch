@@ -1,0 +1,359 @@
+diff --git a/src/core/config/home-content.ts b/src/core/config/home-content.ts
+index efb1b48..b166695 100644
+--- a/src/core/config/home-content.ts
++++ b/src/core/config/home-content.ts
+@@ -1,5 +1,4 @@
+ export type Tone = 'galactic' | 'orbital' | 'stellar' | 'solar'
+-export type EventStatus = 'available' | 'soon' | 'soldout' | 'ended'
+ 
+ export const nav = [
+   { label: 'Início', to: '/' },
+@@ -13,26 +12,18 @@ export const hero = {
+ 
+ export const marquee = ['Recreação', 'Alimentação', 'Decoração temática', 'Monitores', 'Atendimento', 'Festas completas']
+ 
+-export const pillars: { title: string; text: string; tone: Tone }[] = [
+-  { title: 'Festas completas', text: 'Uma única equipe cuida da celebração do começo ao fim.', tone: 'galactic' },
+-  { title: 'Recreação', text: 'Brincadeiras e monitores para as crianças se divertirem com segurança.', tone: 'stellar' },
+-  { title: 'Alimentação', text: 'Opções de cardápio para receber convidados de todas as idades.', tone: 'solar' },
+-  { title: 'Decoração', text: 'Ambientação temática pensada para a história de cada aniversariante.', tone: 'orbital' },
+-  { title: 'Atendimento', text: 'Garçons e equipe de apoio para os responsáveis aproveitarem a festa.', tone: 'galactic' },
+-]
+-
+ // Ambientes ilustrativos, derivados dos serviços citados. Confirmar nomes reais com os proprietários.
+-export const spaces: { id: string; name: string; text: string; tone: Tone }[] = [
+-  { id: 'salao', name: 'Salão da festa', text: 'O palco do parabéns, com mesa, decoração e espaço para os convidados.', tone: 'galactic' },
+-  { id: 'brincar', name: 'Área de brincadeiras', text: 'Brinquedos e atividades conduzidos pela equipe de recreação.', tone: 'orbital' },
+-  { id: 'deco', name: 'Decoração temática', text: 'Cenários que transformam o tema escolhido em experiência.', tone: 'stellar' },
+-  { id: 'mesa', name: 'Mesa e cardápio', text: 'Alimentação servida com atendimento próximo aos convidados.', tone: 'solar' },
++export const spaces: { id: string; name: string; text: string; }[] = [
++  { id: 'salao', name: 'Salão da festa', text: 'O palco do parabéns, com mesa, decoração e espaço para os convidados.' },
++  { id: 'brincar', name: 'Área de brincadeiras', text: 'Brinquedos e atividades conduzidos pela equipe de recreação.' },
++  { id: 'deco', name: 'Decoração temática', text: 'Cenários que transformam o tema escolhido em experiência.' },
++  { id: 'mesa', name: 'Mesa e cardápio', text: 'Alimentação servida com atendimento próximo aos convidados.' },
+ ]
+ 
+-export const partyTypes: { title: string; text: string; tone: Tone }[] = [
+-  { title: 'Festa completa', text: 'Espaço, alimentação, decoração e recreação reunidos em um só planejamento.', tone: 'galactic' },
+-  { title: 'Festa temática', text: 'Escolha o universo do aniversariante e veja o salão ganhar vida.', tone: 'stellar' },
+-  { title: 'Festa personalizada', text: 'Ajustes e adicionais sob medida para o seu jeito de comemorar.', tone: 'orbital' },
++export const partyTypes: { title: string; tone: Tone }[] = [
++  { title: 'Festas de aniversário', tone: 'galactic' },
++  { title: 'Festas de confraternização', tone: 'orbital' },
++  { title: 'Festas escolares', tone: 'galactic' },
+ ]
+ export const customizations = ['Tema', 'Cardápio', 'Número de convidados', 'Recreação', 'Adicionais']
+ 
+@@ -44,22 +35,11 @@ export const menus: { id: string; name: string; text?: string }[] = [
+   { id: 'd', name: 'Junino'},
+ ]
+ 
+-// Todos os eventos abaixo são EXEMPLOS demonstrativos.
+-export const events: { slug: string; name: string; when: string; text: string; status: EventStatus }[] = [
+-  { slug: 'colonia-de-ferias', name: 'Colônia de férias', when: 'Em breve', text: 'Dias de brincadeiras e oficinas durante as férias escolares.', status: 'soon' },
+-  { slug: 'natal-encantado', name: 'Natal encantado', when: 'Data demonstrativa', text: 'Uma tarde temática de fim de ano para a família toda.', status: 'available' },
+-  { slug: 'oficina-criativa', name: 'Oficina criativa', when: 'Data demonstrativa', text: 'Atividade recreativa com vagas limitadas.', status: 'soldout' },
+-  { slug: 'dia-das-criancas', name: 'Dia das Crianças', when: 'Encerrado', text: 'Exemplo de campanha sazonal já finalizada.', status: 'ended' },
+-]
+-export const eventStatusLabel: Record<EventStatus, string> = {
+-  available: 'Inscrições abertas', soon: 'Em breve', soldout: 'Esgotado', ended: 'Encerrado',
+-}
+-
+ export const moments: { slot: string; label: string; tone: Tone; ratio: string }[] = [
+-  { slot: 'moment-1', label: 'Parabéns', tone: 'stellar', ratio: 'aspect-[3/4]' },
++  { slot: 'moment-1', label: 'Personagens', tone: 'galactic', ratio: 'aspect-[3/4]' },
+   { slot: 'moment-2', label: 'Brincadeiras', tone: 'orbital', ratio: 'aspect-square' },
+-  { slot: 'moment-3', label: 'Decoração', tone: 'solar', ratio: 'aspect-[4/5]' },
+-  { slot: 'moment-4', label: 'Mesa', tone: 'galactic', ratio: 'aspect-[4/3]' },
++  { slot: 'moment-3', label: 'Baladinha', tone: 'galactic', ratio: 'aspect-[4/5]' },
++  { slot: 'moment-4', label: 'Animação sem fim', tone: 'orbital', ratio: 'aspect-[4/3]' },
+ ]
+ 
+ export const faq = [
+diff --git a/src/core/config/media.ts b/src/core/config/media.ts
+index a05c93f..85d609e 100644
+--- a/src/core/config/media.ts
++++ b/src/core/config/media.ts
+@@ -31,3 +31,11 @@ export const heroMedia: HeroMediaConfig = {
+   titleColor: 'galactic',
+   buttonVariant: 'galactic',
+ }
++
++export type ViewportMedia = { src: string; alt: string; poster?: string }
++
++// Mídia de cada ambiente em "Explore o espaço" (chave = id em `spaces`, home-content.ts).
++// Formatos aceitos: .mp4, .webm (vídeo com controles) e .gif. Sem entrada, a janela fica vazia.
++// Para trocar: copie o arquivo para /public/media/ambientes/ e preencha a entrada.
++// Exemplo: salao: { src: '/media/ambientes/salao.mp4', alt: 'Salão da festa decorado', poster: '/media/ambientes/salao.jpg' },
++export const spaceMedia: Record<string, ViewportMedia | undefined> = {}
+diff --git a/src/design-system/MediaViewport.tsx b/src/design-system/MediaViewport.tsx
+new file mode 100644
+index 0000000..7dd6d51
+--- /dev/null
++++ b/src/design-system/MediaViewport.tsx
+@@ -0,0 +1,37 @@
++import type { ViewportMedia } from '../core/config/media'
++
++const VIDEO = /\.(mp4|webm)$/i
++const GIF = /\.gif$/i
++const frame = 'relative aspect-[16/10] overflow-hidden rounded-[2.5rem]'
++
++type Props = { media?: ViewportMedia; label: string; className?: string }
++
++// Janela de mídia: o arquivo vem da configuração (core/config/media.ts); este componente não precisa mudar.
++export function MediaViewport({ media, label, className = '' }: Props) {
++  const path = media?.src.split(/[?#]/)[0] ?? ''
++
++  if (media && VIDEO.test(path)) {
++    return (
++      <div className={`${frame} bg-deep-space ${className}`}>
++        <video key={media.src} className="h-full w-full object-contain" src={media.src} poster={media.poster} controls playsInline preload="metadata" aria-label={media.alt} />
++      </div>
++    )
++  }
++
++  if (media && GIF.test(path)) {
++    return (
++      <div className={`${frame} bg-deep-space ${className}`}>
++        <img key={media.src} className="h-full w-full object-contain" src={media.src} alt={media.alt} loading="lazy" />
++      </div>
++    )
++  }
++
++  return (
++    <div role="img" aria-label={`${label}: mídia ainda não disponível`} className={`${frame} grid place-items-center bg-white ring-1 ring-inset ring-galactic/15 ${className}`}>
++      <svg viewBox="0 0 64 64" className="h-16 w-16 text-galactic/20" fill="none" stroke="currentColor" strokeWidth="1.5" aria-hidden="true">
++        <circle cx="32" cy="32" r="12" />
++        <ellipse cx="32" cy="32" rx="26" ry="7" transform="rotate(-20 32 32)" />
++      </svg>
++    </div>
++  )
++}
+diff --git a/src/design-system/PlanetDivider.tsx b/src/design-system/PlanetDivider.tsx
+new file mode 100644
+index 0000000..1721732
+--- /dev/null
++++ b/src/design-system/PlanetDivider.tsx
+@@ -0,0 +1,23 @@
++// Faixa orbital discreta entre seções: uma linha de órbita com planetas em colunas regulares.
++// Sobrepõe o respiro (padding) das seções vizinhas, então não acrescenta altura à página.
++export function PlanetDivider({ flip = false }: { flip?: boolean }) {
++  return (
++    <div aria-hidden="true" className="pointer-events-none relative -my-8 overflow-hidden text-galactic/30 sm:-my-10">
++      <svg viewBox="0 0 1200 80" preserveAspectRatio="xMidYMid slice" className="mx-auto block h-16 w-full max-w-7xl sm:h-20" style={flip ? { transform: 'scaleX(-1)' } : undefined}>
++        <line x1="0" y1="40" x2="1200" y2="40" stroke="currentColor" strokeWidth="1" strokeDasharray="3 9" />
++        <circle cx="100" cy="40" r="4" fill="currentColor" />
++        <circle cx="260" cy="40" r="9" className="fill-lunar" stroke="currentColor" strokeWidth="1.2" />
++        <circle cx="278" cy="28" r="2" fill="currentColor" />
++        <circle cx="420" cy="40" r="11" fill="currentColor" />
++        <ellipse cx="420" cy="40" rx="23" ry="6" transform="rotate(-18 420 40)" fill="none" stroke="currentColor" strokeWidth="1.2" />
++        <circle cx="600" cy="40" r="16" fill="none" stroke="currentColor" strokeWidth="1" strokeDasharray="2 5" />
++        <circle cx="600" cy="40" r="6" className="fill-solar" />
++        <circle cx="760" cy="40" r="5" className="fill-lunar" stroke="currentColor" strokeWidth="1.2" />
++        <circle cx="920" cy="40" r="13" className="fill-lunar" stroke="currentColor" strokeWidth="1.2" />
++        <path d="M908 35h24M907 45h26" stroke="currentColor" strokeWidth="1" />
++        <circle cx="1080" cy="40" r="3" fill="currentColor" />
++        <path d="M190 18h8m-4-4v8M520 62h8m-4-4v8M840 20h8m-4-4v8M1010 60h8m-4-4v8" stroke="currentColor" strokeWidth="1.2" />
++      </svg>
++    </div>
++  )
++}
+diff --git a/src/institutional/KnowUs.tsx b/src/institutional/KnowUs.tsx
+index 9b05ab6..1a57523 100644
+--- a/src/institutional/KnowUs.tsx
++++ b/src/institutional/KnowUs.tsx
+@@ -1,6 +1,5 @@
+ import { usePageMeta } from '../core/usePageMeta'
+-import { Experience } from './home/Experience'
+-import { FeaturedEvents } from './home/FeaturedEvents'
++import { PlanetDivider } from '../design-system/PlanetDivider'
+ import { Menus } from './home/Menus'
+ import { Moments } from './home/Moments'
+ import { Parties } from './home/Parties'
+@@ -9,5 +8,5 @@ import { SpaceExplorer } from './home/SpaceExplorer'
+ 
+ export function KnowUs() {
+   usePageMeta('Conheça o Mima’s', 'Conheça os ambientes, serviços, cardápios e experiências demonstrativas do Mima’s Fest.')
+-  return <><Experience /><SpaceExplorer /><Parties /><Menus /><FeaturedEvents /><Moments /><PlanCta /></>
++  return <><SpaceExplorer /><PlanetDivider /><Parties /><PlanetDivider flip /><Menus /><PlanetDivider /><Moments /><PlanetDivider flip /><PlanCta /></>
+ }
+diff --git a/src/institutional/home/Experience.tsx b/src/institutional/home/Experience.tsx
+deleted file mode 100644
+index 33d7a62..0000000
+--- a/src/institutional/home/Experience.tsx
++++ /dev/null
+@@ -1,23 +0,0 @@
+-import { pillars } from '../../core/config/home-content'
+-import { Reveal } from '../../design-system/Reveal'
+-import { Section } from '../../design-system/Section'
+-
+-const dot = { galactic: 'bg-galactic', orbital: 'bg-orbital', stellar: 'bg-stellar', solar: 'bg-solar' }
+-
+-export function Experience() {
+-  return (
+-    <Section title="Tudo o que a festa precisa, em um só lugar.">
+-      <ol className="border-t-2 border-deep-space">
+-        {pillars.map((p, i) => (
+-          <li key={p.title}>
+-            <Reveal delay={i * 0.05} className="grid items-center gap-3 border-b-2 border-deep-space py-7 md:grid-cols-[5rem_1fr_1.2fr]">
+-              <span className={`grid h-12 w-12 place-items-center rounded-full font-display text-xl font-bold ${dot[p.tone]} ${p.tone === 'galactic' || p.tone === 'orbital' ? 'text-white' : 'text-deep-space'}`}>{i + 1}</span>
+-              <h3 className="text-3xl font-bold sm:text-4xl">{p.title}</h3>
+-              <p className="text-lg text-deep-space/80">{p.text}</p>
+-            </Reveal>
+-          </li>
+-        ))}
+-      </ol>
+-    </Section>
+-  )
+-}
+diff --git a/src/institutional/home/FeaturedEvents.tsx b/src/institutional/home/FeaturedEvents.tsx
+deleted file mode 100644
+index 226e1aa..0000000
+--- a/src/institutional/home/FeaturedEvents.tsx
++++ /dev/null
+@@ -1,39 +0,0 @@
+-import { Link } from 'react-router-dom'
+-import { eventStatusLabel, events, type EventStatus } from '../../core/config/home-content'
+-import { Reveal } from '../../design-system/Reveal'
+-import { Section } from '../../design-system/Section'
+-
+-const pill: Record<EventStatus, string> = {
+-  available: 'bg-stellar text-deep-space',
+-  soon: 'bg-solar text-deep-space',
+-  soldout: 'bg-orbital text-white',
+-  ended: 'bg-white/20 text-white',
+-}
+-
+-export function FeaturedEvents() {
+-  return (
+-    <Section id="eventos" tone="galactic" title="Campanhas que acompanham o calendário.">
+-      <p className="-mt-6 mb-10 max-w-2xl text-white/85">Exemplos demonstrativos de como eventos e campanhas sazonais serão apresentados. Nenhum deles está confirmado.</p>
+-      <ul>
+-        {events.map((e, i) => (
+-          <li key={e.slug}>
+-            <Reveal delay={i * 0.05} className="grid items-center gap-3 border-t-2 border-white/40 py-6 md:grid-cols-[1fr_2fr_auto_auto]">
+-              <p className="font-display text-lg text-solar">{e.when}</p>
+-              <div>
+-                <h3 className="text-3xl font-bold">{e.name}</h3>
+-                <p className="text-white/80">{e.text}</p>
+-              </div>
+-              <span className={`w-fit rounded-full px-3 py-1 text-sm font-semibold ${pill[e.status]}`}>{eventStatusLabel[e.status]}</span>
+-              {e.status === 'available' ? (
+-                <Link to={`/eventos/${e.slug}`} className="w-fit rounded-full bg-solar px-5 py-2 font-display font-semibold text-deep-space">Inscrever-se</Link>
+-              ) : (
+-                <Link to={`/eventos/${e.slug}`} className="w-fit px-2 py-2 font-medium underline underline-offset-4">Ver detalhes</Link>
+-              )}
+-            </Reveal>
+-          </li>
+-        ))}
+-        <li className="border-t-2 border-white/40" aria-hidden="true" />
+-      </ul>
+-    </Section>
+-  )
+-}
+diff --git a/src/institutional/home/Moments.tsx b/src/institutional/home/Moments.tsx
+index 6e40af3..0f3faec 100644
+--- a/src/institutional/home/Moments.tsx
++++ b/src/institutional/home/Moments.tsx
+@@ -5,7 +5,7 @@ import { Section } from '../../design-system/Section'
+ 
+ export function Moments() {
+   return (
+-    <Section title="Cada festa guarda um sorriso diferente.">
++    <Section title="Cada detalhe para sua festa ser ainda mais especial.">
+       <div className="columns-2 gap-5 lg:columns-4">
+         {moments.map((m, i) => (
+           <Reveal key={m.slot} delay={i * 0.08} className="mb-5 break-inside-avoid">
+@@ -13,7 +13,6 @@ export function Moments() {
+           </Reveal>
+         ))}
+       </div>
+-      <p className="mt-2 text-sm text-deep-space/70">Espaço reservado para imagens autorizadas. Fotos identificáveis de crianças só serão usadas com autorização.</p>
+     </Section>
+   )
+ }
+diff --git a/src/institutional/home/Parties.tsx b/src/institutional/home/Parties.tsx
+index f8a8ca7..0d93cf4 100644
+--- a/src/institutional/home/Parties.tsx
++++ b/src/institutional/home/Parties.tsx
+@@ -6,13 +6,12 @@ import { Section } from '../../design-system/Section'
+ 
+ export function Parties() {
+   return (
+-    <Section id="festas" tone="solar" title="Um jeito de comemorar para cada história.">
++    <Section id="festas" tone="lunar" title="Um jeito de comemorar para cada história.">
+       <div className="grid gap-10 md:grid-cols-3">
+         {partyTypes.map((p, i) => (
+           <Reveal key={p.title} delay={i * 0.1} className={i === 1 ? 'md:mt-12' : ''}>
+             <ImageSlot slot={`party-${i}`} label={p.title} tone={p.tone} className="aspect-[4/5] rounded-t-full rounded-b-3xl" />
+             <h3 className="mt-5 text-3xl font-bold">{p.title}</h3>
+-            <p className="mt-2 text-deep-space/80">{p.text}</p>
+           </Reveal>
+         ))}
+       </div>
+diff --git a/src/institutional/home/PlanCta.tsx b/src/institutional/home/PlanCta.tsx
+index b804677..596525a 100644
+--- a/src/institutional/home/PlanCta.tsx
++++ b/src/institutional/home/PlanCta.tsx
+@@ -1,18 +1,12 @@
+ import { Button } from '../../design-system/Button'
+-import { Blob, Sparkle } from '../../design-system/Blob'
+ 
+ export function PlanCta() {
+   return (
+-    <section className="relative overflow-hidden bg-stellar py-24 text-deep-space">
+-      <Blob className="absolute -left-20 top-0 w-80 text-white/30" />
+-      <Blob className="absolute -right-24 bottom-0 w-96 rotate-45 text-galactic/30" />
+-      <Sparkle className="absolute right-[12%] top-10 h-14 w-14 animate-float text-solar motion-reduce:animate-none" />
+-      <div className="relative mx-auto max-w-3xl px-5 text-center">
++    <section className="bg-lunar py-24 text-center text-deep-space">
++      <div className="mx-auto max-w-3xl px-5">
+         <h2 className="text-5xl font-bold leading-tight sm:text-7xl">Vamos planejar a festa?</h2>
+-        <p className="mx-auto mt-5 max-w-xl text-lg">Escolha data, convidados e adicionais e veja o resumo da sua solicitação em poucos passos.</p>
+-        <div className="mt-9 flex flex-wrap justify-center gap-4">
++        <div className="mt-9 flex justify-center">
+           <Button to="/festas/planejar">Planejar minha festa</Button>
+-          <Button to="/#cardapios" variant="ghost">Ver cardápios</Button>
+         </div>
+       </div>
+     </section>
+diff --git a/src/institutional/home/SpaceExplorer.tsx b/src/institutional/home/SpaceExplorer.tsx
+index 2b5ea7b..0caa42f 100644
+--- a/src/institutional/home/SpaceExplorer.tsx
++++ b/src/institutional/home/SpaceExplorer.tsx
+@@ -1,14 +1,15 @@
+ import { useState } from 'react'
+ import { AnimatePresence, motion } from 'motion/react'
++import { spaceMedia } from '../../core/config/media'
+ import { spaces } from '../../core/config/home-content'
+-import { ImageSlot } from '../../design-system/ImageSlot'
++import { MediaViewport } from '../../design-system/MediaViewport'
+ import { Section } from '../../design-system/Section'
+ 
+ export function SpaceExplorer() {
+   const [active, setActive] = useState(0)
+   const s = spaces[active]
+   return (
+-    <Section id="espaco" tone="pure" title="Escolha um ambiente e espie por dentro.">
++    <Section id="espaco" tone="lunar" title="Escolha um ambiente e espie por dentro.">
+       <div className="grid items-center gap-10 lg:grid-cols-[1fr_1.3fr]">
+         <div role="tablist" aria-label="Ambientes" className="flex flex-col gap-3">
+           {spaces.map((sp, i) => (
+@@ -19,7 +20,7 @@ export function SpaceExplorer() {
+               aria-selected={i === active}
+               aria-controls="painel-espaco"
+               onClick={() => setActive(i)}
+-              className={`rounded-3xl px-6 py-4 text-left font-display text-2xl font-semibold transition-colors ${i === active ? 'bg-galactic text-white' : 'bg-lunar text-deep-space hover:bg-solar/50'}`}
++              className={`rounded-3xl px-6 py-4 text-left font-display text-2xl font-semibold transition-colors ${i === active ? 'bg-galactic text-white' : 'bg-white text-deep-space hover:bg-solar/50'}`}
+             >
+               {sp.name}
+             </button>
+@@ -28,7 +29,7 @@ export function SpaceExplorer() {
+         <div id="painel-espaco" role="tabpanel" aria-labelledby={`tab-${s.id}`}>
+           <AnimatePresence mode="wait">
+             <motion.div key={s.id} initial={{ opacity: 0, scale: 0.97 }} animate={{ opacity: 1, scale: 1 }} exit={{ opacity: 0 }} transition={{ duration: 0.25 }}>
+-              <ImageSlot slot={`space-${s.id}`} label={s.name} tone={s.tone} className="aspect-[16/10] rounded-[2.5rem]" />
++              <MediaViewport media={spaceMedia[s.id]} label={s.name} />
+               <p className="mt-5 max-w-lg text-lg text-deep-space/80">{s.text}</p>
+             </motion.div>
+           </AnimatePresence>
