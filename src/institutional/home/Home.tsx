@@ -2,15 +2,11 @@ import { marquee } from '../../core/config/home-content'
 import { usePageMeta } from '../../core/usePageMeta'
 import { Marquee } from '../../design-system/Marquee'
 import { Hero } from './Hero'
-import { Experience } from './Experience'
-import { SpaceExplorer } from './SpaceExplorer'
-import { Parties } from './Parties'
-import { Menus } from './Menus'
-import { FeaturedEvents } from './FeaturedEvents'
-import { Moments } from './Moments'
-import { PlanCta } from './PlanCta'
 import { Faq } from './Faq'
 import { Location } from './Location'
+import { VideoShowcase } from './VideoShowcase'
+import { ReviewCarousel } from './ReviewCarousel'
+import { InlinePlanCta } from './InlinePlanCta'
 
 export function Home() {
   usePageMeta('Buffet infantil em Araraquara', 'Festas infantis completas em Araraquara: espaço, alimentação, decoração temática, recreação e atendimento. Planeje a sua festa.')
@@ -18,13 +14,9 @@ export function Home() {
     <>
       <Hero />
       <Marquee items={marquee} />
-      <Experience />
-      <SpaceExplorer />
-      <Parties />
-      <Menus />
-      <FeaturedEvents />
-      <Moments />
-      <PlanCta />
+      <VideoShowcase />
+      <ReviewCarousel />
+      <InlinePlanCta />
       <Faq />
       <Location />
     </>

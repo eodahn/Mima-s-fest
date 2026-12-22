@@ -1,13 +1,9 @@
-export type Tone = 'violet' | 'sun' | 'candy' | 'mint'
+export type Tone = 'galactic' | 'orbital' | 'stellar' | 'solar'
 export type EventStatus = 'available' | 'soon' | 'soldout' | 'ended'
 
 export const nav = [
   { label: 'Início', to: '/' },
   { label: 'Conheça o Mima’s', to: '/conheca' },
-  { label: 'Festas', to: '/festas' },
-  { label: 'Experiências', to: '/experiencias' },
-  { label: 'Eventos', to: '/eventos' },
-  { label: 'Contato', to: '/contato' },
 ]
 
 export const hero = {
@@ -15,37 +11,37 @@ export const hero = {
   text: 'Festas infantis completas: espaço, comida, decoração, brincadeiras e uma equipe cuidando de cada detalhe para você curtir o momento.',
 }
 
-export const marquee = ['Festas completas', 'Recreação', 'Alimentação', 'Decoração temática', 'Monitores', 'Atendimento']
+export const marquee = ['Recreação', 'Alimentação', 'Decoração temática', 'Monitores', 'Atendimento', 'Festas completas']
 
 export const pillars: { title: string; text: string; tone: Tone }[] = [
-  { title: 'Festas completas', text: 'Uma única equipe cuida da celebração do começo ao fim.', tone: 'violet' },
-  { title: 'Recreação', text: 'Brincadeiras e monitores para as crianças se divertirem com segurança.', tone: 'candy' },
-  { title: 'Alimentação', text: 'Opções de cardápio para receber convidados de todas as idades.', tone: 'sun' },
-  { title: 'Decoração', text: 'Ambientação temática pensada para a história de cada aniversariante.', tone: 'mint' },
-  { title: 'Atendimento', text: 'Garçons e equipe de apoio para os responsáveis aproveitarem a festa.', tone: 'violet' },
+  { title: 'Festas completas', text: 'Uma única equipe cuida da celebração do começo ao fim.', tone: 'galactic' },
+  { title: 'Recreação', text: 'Brincadeiras e monitores para as crianças se divertirem com segurança.', tone: 'stellar' },
+  { title: 'Alimentação', text: 'Opções de cardápio para receber convidados de todas as idades.', tone: 'solar' },
+  { title: 'Decoração', text: 'Ambientação temática pensada para a história de cada aniversariante.', tone: 'orbital' },
+  { title: 'Atendimento', text: 'Garçons e equipe de apoio para os responsáveis aproveitarem a festa.', tone: 'galactic' },
 ]
 
 // Ambientes ilustrativos, derivados dos serviços citados. Confirmar nomes reais com os proprietários.
 export const spaces: { id: string; name: string; text: string; tone: Tone }[] = [
-  { id: 'salao', name: 'Salão da festa', text: 'O palco do parabéns, com mesa, decoração e espaço para os convidados.', tone: 'violet' },
-  { id: 'brincar', name: 'Área de brincadeiras', text: 'Brinquedos e atividades conduzidos pela equipe de recreação.', tone: 'mint' },
-  { id: 'deco', name: 'Decoração temática', text: 'Cenários que transformam o tema escolhido em experiência.', tone: 'candy' },
-  { id: 'mesa', name: 'Mesa e cardápio', text: 'Alimentação servida com atendimento próximo aos convidados.', tone: 'sun' },
+  { id: 'salao', name: 'Salão da festa', text: 'O palco do parabéns, com mesa, decoração e espaço para os convidados.', tone: 'galactic' },
+  { id: 'brincar', name: 'Área de brincadeiras', text: 'Brinquedos e atividades conduzidos pela equipe de recreação.', tone: 'orbital' },
+  { id: 'deco', name: 'Decoração temática', text: 'Cenários que transformam o tema escolhido em experiência.', tone: 'stellar' },
+  { id: 'mesa', name: 'Mesa e cardápio', text: 'Alimentação servida com atendimento próximo aos convidados.', tone: 'solar' },
 ]
 
 export const partyTypes: { title: string; text: string; tone: Tone }[] = [
-  { title: 'Festa completa', text: 'Espaço, alimentação, decoração e recreação reunidos em um só planejamento.', tone: 'violet' },
-  { title: 'Festa temática', text: 'Escolha o universo do aniversariante e veja o salão ganhar vida.', tone: 'candy' },
-  { title: 'Festa personalizada', text: 'Ajustes e adicionais sob medida para o seu jeito de comemorar.', tone: 'mint' },
+  { title: 'Festa completa', text: 'Espaço, alimentação, decoração e recreação reunidos em um só planejamento.', tone: 'galactic' },
+  { title: 'Festa temática', text: 'Escolha o universo do aniversariante e veja o salão ganhar vida.', tone: 'stellar' },
+  { title: 'Festa personalizada', text: 'Ajustes e adicionais sob medida para o seu jeito de comemorar.', tone: 'orbital' },
 ]
 export const customizations = ['Tema', 'Cardápio', 'Número de convidados', 'Recreação', 'Adicionais']
 
 // Conteúdo dos 4 cardápios ainda não confirmado.
 export const menus = [
-  { id: 'a', name: 'Cardápio A', text: 'Descrição a confirmar com o Mima’s.' },
-  { id: 'b', name: 'Cardápio B', text: 'Descrição a confirmar com o Mima’s.' },
-  { id: 'c', name: 'Cardápio C', text: 'Descrição a confirmar com o Mima’s.' },
-  { id: 'd', name: 'Cardápio D', text: 'Descrição a confirmar com o Mima’s.' },
+  { id: 'a', name: 'Salgados'},
+  { id: 'b', name: 'Churrasco'},
+  { id: 'c', name: 'Boteco'},
+  { id: 'd', name: 'Junino'},
 ]
 
 // Todos os eventos abaixo são EXEMPLOS demonstrativos.
@@ -60,10 +56,10 @@ export const eventStatusLabel: Record<EventStatus, string> = {
 }
 
 export const moments: { slot: string; label: string; tone: Tone; ratio: string }[] = [
-  { slot: 'moment-1', label: 'Parabéns', tone: 'candy', ratio: 'aspect-[3/4]' },
-  { slot: 'moment-2', label: 'Brincadeiras', tone: 'mint', ratio: 'aspect-square' },
-  { slot: 'moment-3', label: 'Decoração', tone: 'sun', ratio: 'aspect-[4/5]' },
-  { slot: 'moment-4', label: 'Mesa', tone: 'violet', ratio: 'aspect-[4/3]' },
+  { slot: 'moment-1', label: 'Parabéns', tone: 'stellar', ratio: 'aspect-[3/4]' },
+  { slot: 'moment-2', label: 'Brincadeiras', tone: 'orbital', ratio: 'aspect-square' },
+  { slot: 'moment-3', label: 'Decoração', tone: 'solar', ratio: 'aspect-[4/5]' },
+  { slot: 'moment-4', label: 'Mesa', tone: 'galactic', ratio: 'aspect-[4/3]' },
 ]
 
 export const faq = [

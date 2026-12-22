@@ -3,15 +3,15 @@ import type { Tone } from '../core/config/home-content'
 import { Blob } from './Blob'
 
 const tones: Record<Tone, string> = {
-  violet: 'bg-violet text-white',
-  sun: 'bg-sun text-ink',
-  candy: 'bg-candy text-ink',
-  mint: 'bg-mint text-ink',
+  galactic: 'bg-galactic text-white',
+  orbital: 'bg-orbital text-white',
+  stellar: 'bg-stellar text-deep-space',
+  solar: 'bg-solar text-deep-space',
 }
 
 type Props = { slot: string; label: string; tone?: Tone; className?: string }
 
-export function ImageSlot({ slot, label, tone = 'violet', className = '' }: Props) {
+export function ImageSlot({ slot, label, tone = 'galactic', className = '' }: Props) {
   const item = media[slot]
   if (item) {
     return <img src={item.src} alt={item.alt} loading="lazy" className={`object-cover ${className}`} />

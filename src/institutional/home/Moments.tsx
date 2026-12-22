@@ -13,7 +13,7 @@ export function Moments() {
           </Reveal>
         ))}
       </div>
-      <p className="mt-2 text-sm text-ink/70">Espaço reservado para imagens autorizadas. Fotos identificáveis de crianças só serão usadas com autorização.</p>
+      <p className="mt-2 text-sm text-deep-space/70">Espaço reservado para imagens autorizadas. Fotos identificáveis de crianças só serão usadas com autorização.</p>
     </Section>
   )
 }

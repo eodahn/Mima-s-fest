@@ -1,32 +1,27 @@
-# React + TypeScript + Vite
+# MimasFest Digital Platform
 
-This template provides a minimal setup to get React working in Vite with HMR and some Oxlint rules.
+Protótipo navegável do Espaço Mima's Fest, desenvolvido para apresentação comercial. Informações comerciais não confirmadas e recursos transacionais são simulados ou identificados como pendentes.
 
-Currently, two official plugins are available:
+## Requisitos
 
-- [@vitejs/plugin-react](https://github.com/vitejs/vite-plugin-react/blob/main/packages/plugin-react) uses [Oxc](https://oxc.rs)
-- [@vitejs/plugin-react-swc](https://github.com/vitejs/vite-plugin-react/blob/main/packages/plugin-react-swc) uses [SWC](https://swc.rs/)
+- Node.js 24
+- npm 11
 
-## React Compiler
+## Comandos
 
-The React Compiler is not enabled on this template because of its impact on dev & build performances. To add it, see [this documentation](https://react.dev/learn/react-compiler/installation).
-
-## Expanding the Oxlint configuration
-
-If you are developing a production application, we recommend enabling type-aware lint rules by installing `tsrs` and editing `.oxlintrc.json`:
-
-```json
-{
-  "$schema": "./node_modules/oxlint/configuration_schema.json",
-  "plugins": ["react", "typescript", "oxc"],
-  "options": {
-    "typeAware": true
-  },
-  "rules": {
-    "react/rules-of-hooks": "error",
-    "react/only-export-components": ["warn", { "allowConstantExport": true }]
-  }
-}
+```powershell
+npm run dev
+npm run build
+npm run lint
+npm run preview
 ```
 
-See the [Oxlint rules documentation](https://oxc.rs/docs/guide/usage/linter/rules) for the full list of rules and categories.
+O servidor de desenvolvimento Vite usa, normalmente, `http://localhost:5173/`.
+
+## Estado atual
+
+A Home comercial está disponível em `/` e a jornada institucional em `/conheca`. As demais rotas públicas ainda exibem uma página de construção. Consulte [ROADMAP.md](ROADMAP.md), [ARCHITECTURE.md](ARCHITECTURE.md), [SECURITY.md](SECURITY.md) e [PRODUCTION_REQUIREMENTS.md](PRODUCTION_REQUIREMENTS.md) antes de ampliar o escopo.
+
+## Dados e mídia
+
+Dados institucionais ficam em `src/core/config`. Imagens autorizadas poderão ser registradas em `src/core/config/media.ts`; enquanto isso, o site mostra placeholders identificados. O `localStorage` existente é exclusivo para demonstração e não deve receber dados pessoais ou financeiros reais.

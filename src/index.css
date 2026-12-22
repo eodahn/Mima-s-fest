@@ -3,13 +3,13 @@
 @import "@fontsource-variable/plus-jakarta-sans";
 
 @theme {
-  --color-violet: #7646C9;
-  --color-violet-deep: #4B2A8F;
-  --color-sun: #FFCF45;
-  --color-candy: #FF7FA4;
-  --color-mint: #48C9B0;
-  --color-cream: #FFF8EC;
-  --color-ink: #242035;
+  --color-galactic: #1A178A;
+  --color-deep-space: #080B35;
+  --color-orbital: #373DC9;
+  --color-stellar: #64D8FF;
+  --color-solar: #FFD45A;
+  --color-lunar: #F5F7FF;
+  --color-pure: #FFFFFF;
   --font-display: "Fredoka Variable", system-ui, sans-serif;
   --font-body: "Plus Jakarta Sans Variable", system-ui, sans-serif;
   --animate-float: float 7s ease-in-out infinite;
@@ -20,9 +20,9 @@
 }
 
 html { scroll-behavior: smooth; }
-body { background: var(--color-cream); color: var(--color-ink); font-family: var(--font-body); }
+body { background: var(--color-lunar); color: var(--color-deep-space); font-family: var(--font-body); }
 h1, h2, h3 { font-family: var(--font-display); }
-:focus-visible { outline: 3px solid var(--color-ink); outline-offset: 3px; border-radius: 6px; }
+:focus-visible { outline: 3px solid var(--color-stellar); outline-offset: 3px; border-radius: 6px; }
 
 @media (prefers-reduced-motion: reduce) {
   html { scroll-behavior: auto; }
