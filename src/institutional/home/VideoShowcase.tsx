@@ -11,7 +11,7 @@ export function VideoShowcase() {
   const next = () => setStart((current) => (current + 1) % videos.length)
 
   return (
-    <Section id="com-voce" tone="space" eyebrow="Experiências em movimento" title="Mima's com você.">
+    <Section id="com-voce" tone="space" title="Mima’s com você">
       <div className="flex items-end justify-between gap-4">
         <div className="flex gap-2" aria-label="Navegação dos vídeos">
           <button type="button" onClick={previous} className="grid h-11 w-11 place-items-center rounded-full bg-white text-xl text-deep-space ring-2 ring-stellar" aria-label="Vídeos anteriores">←</button>

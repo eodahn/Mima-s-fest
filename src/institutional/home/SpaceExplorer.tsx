@@ -8,7 +8,7 @@ export function SpaceExplorer() {
   const [active, setActive] = useState(0)
   const s = spaces[active]
   return (
-    <Section id="espaco" tone="pure" eyebrow="Explore o espaço" title="Escolha um ambiente e espie por dentro.">
+    <Section id="espaco" tone="pure" title="Escolha um ambiente e espie por dentro.">
       <div className="grid items-center gap-10 lg:grid-cols-[1fr_1.3fr]">
         <div role="tablist" aria-label="Ambientes" className="flex flex-col gap-3">
           {spaces.map((sp, i) => (

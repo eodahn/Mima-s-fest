@@ -37,7 +37,7 @@ export const partyTypes: { title: string; text: string; tone: Tone }[] = [
 export const customizations = ['Tema', 'Cardápio', 'Número de convidados', 'Recreação', 'Adicionais']
 
 // Conteúdo dos 4 cardápios ainda não confirmado.
-export const menus = [
+export const menus: { id: string; name: string; text?: string }[] = [
   { id: 'a', name: 'Salgados'},
   { id: 'b', name: 'Churrasco'},
   { id: 'c', name: 'Boteco'},

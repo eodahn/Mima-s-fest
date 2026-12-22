@@ -5,7 +5,7 @@ import { Section } from '../../design-system/Section'
 
 export function Moments() {
   return (
-    <Section eyebrow="Galeria de momentos" title="Cada festa guarda um sorriso diferente.">
+    <Section title="Cada festa guarda um sorriso diferente.">
       <div className="columns-2 gap-5 lg:columns-4">
         {moments.map((m, i) => (
           <Reveal key={m.slot} delay={i * 0.08} className="mb-5 break-inside-avoid">

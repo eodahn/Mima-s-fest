@@ -6,7 +6,7 @@ import { Section } from '../../design-system/Section'
 
 export function Parties() {
   return (
-    <Section id="festas" tone="solar" eyebrow="Nossas festas" title="Um jeito de comemorar para cada história.">
+    <Section id="festas" tone="solar" title="Um jeito de comemorar para cada história.">
       <div className="grid gap-10 md:grid-cols-3">
         {partyTypes.map((p, i) => (
           <Reveal key={p.title} delay={i * 0.1} className={i === 1 ? 'md:mt-12' : ''}>

@@ -1,0 +1,490 @@
+diff --git a/src/campaigns/campaigns.ts b/src/campaigns/campaigns.ts
+index cd9d77d..742f964 100644
+--- a/src/campaigns/campaigns.ts
++++ b/src/campaigns/campaigns.ts
+@@ -11,7 +11,8 @@ export const defaultCampaign: Campaign = {
+   id: 'default',
+   name: 'Padrão',
+   announcement: {
+-    text: '',
++    text: 'Ambiente demonstrativo: avisos de eventos, promoções e horários do Mima’s aparecerão aqui.',
++    cta: { label: 'Ver eventos', to: '/eventos' },
+   },
+ }
+ 
+diff --git a/src/core/config/company.ts b/src/core/config/company.ts
+index c373873..16bb46d 100644
+--- a/src/core/config/company.ts
++++ b/src/core/config/company.ts
+@@ -35,4 +35,5 @@ export const company = {
+   demoMode: true,
+ } as const
+ 
+-export const display = (v: Verified<string>) => v.value
+\ No newline at end of file
++export const display = (v: Verified<string>) =>
++  v.value ?? 'a confirmar'
+\ No newline at end of file
+diff --git a/src/core/config/home-content.ts b/src/core/config/home-content.ts
+index 354c2a6..efb1b48 100644
+--- a/src/core/config/home-content.ts
++++ b/src/core/config/home-content.ts
+@@ -13,19 +13,28 @@ export const hero = {
+ 
+ export const marquee = ['Recreação', 'Alimentação', 'Decoração temática', 'Monitores', 'Atendimento', 'Festas completas']
+ 
+-export const pillars: { title: string; tone: Tone }[] = [
+-  { title: 'Festas completas', tone: 'galactic' },
+-  { title: 'Recreação', tone: 'stellar' },
+-  { title: 'Alimentação', tone: 'solar' },
+-  { title: 'Decoração', tone: 'orbital' },
+-  { title: 'Atendimento', tone: 'galactic' },
++export const pillars: { title: string; text: string; tone: Tone }[] = [
++  { title: 'Festas completas', text: 'Uma única equipe cuida da celebração do começo ao fim.', tone: 'galactic' },
++  { title: 'Recreação', text: 'Brincadeiras e monitores para as crianças se divertirem com segurança.', tone: 'stellar' },
++  { title: 'Alimentação', text: 'Opções de cardápio para receber convidados de todas as idades.', tone: 'solar' },
++  { title: 'Decoração', text: 'Ambientação temática pensada para a história de cada aniversariante.', tone: 'orbital' },
++  { title: 'Atendimento', text: 'Garçons e equipe de apoio para os responsáveis aproveitarem a festa.', tone: 'galactic' },
+ ]
+ 
+-// Preencher somente com informações confirmadas pelo Mima’s. Vazio = a seção não aparece.
+-export const spaces: { id: string; name: string; text: string; tone: Tone }[] = []
++// Ambientes ilustrativos, derivados dos serviços citados. Confirmar nomes reais com os proprietários.
++export const spaces: { id: string; name: string; text: string; tone: Tone }[] = [
++  { id: 'salao', name: 'Salão da festa', text: 'O palco do parabéns, com mesa, decoração e espaço para os convidados.', tone: 'galactic' },
++  { id: 'brincar', name: 'Área de brincadeiras', text: 'Brinquedos e atividades conduzidos pela equipe de recreação.', tone: 'orbital' },
++  { id: 'deco', name: 'Decoração temática', text: 'Cenários que transformam o tema escolhido em experiência.', tone: 'stellar' },
++  { id: 'mesa', name: 'Mesa e cardápio', text: 'Alimentação servida com atendimento próximo aos convidados.', tone: 'solar' },
++]
+ 
+-export const partyTypes: { title: string; text: string; tone: Tone }[] = []
+-export const customizations: string[] = []
++export const partyTypes: { title: string; text: string; tone: Tone }[] = [
++  { title: 'Festa completa', text: 'Espaço, alimentação, decoração e recreação reunidos em um só planejamento.', tone: 'galactic' },
++  { title: 'Festa temática', text: 'Escolha o universo do aniversariante e veja o salão ganhar vida.', tone: 'stellar' },
++  { title: 'Festa personalizada', text: 'Ajustes e adicionais sob medida para o seu jeito de comemorar.', tone: 'orbital' },
++]
++export const customizations = ['Tema', 'Cardápio', 'Número de convidados', 'Recreação', 'Adicionais']
+ 
+ // Conteúdo dos 4 cardápios ainda não confirmado.
+ export const menus: { id: string; name: string; text?: string }[] = [
+@@ -35,13 +44,28 @@ export const menus: { id: string; name: string; text?: string }[] = [
+   { id: 'd', name: 'Junino'},
+ ]
+ 
+-export const events: { slug: string; name: string; when: string; text: string; status: EventStatus }[] = []
++// Todos os eventos abaixo são EXEMPLOS demonstrativos.
++export const events: { slug: string; name: string; when: string; text: string; status: EventStatus }[] = [
++  { slug: 'colonia-de-ferias', name: 'Colônia de férias', when: 'Em breve', text: 'Dias de brincadeiras e oficinas durante as férias escolares.', status: 'soon' },
++  { slug: 'natal-encantado', name: 'Natal encantado', when: 'Data demonstrativa', text: 'Uma tarde temática de fim de ano para a família toda.', status: 'available' },
++  { slug: 'oficina-criativa', name: 'Oficina criativa', when: 'Data demonstrativa', text: 'Atividade recreativa com vagas limitadas.', status: 'soldout' },
++  { slug: 'dia-das-criancas', name: 'Dia das Crianças', when: 'Encerrado', text: 'Exemplo de campanha sazonal já finalizada.', status: 'ended' },
++]
+ export const eventStatusLabel: Record<EventStatus, string> = {
+   available: 'Inscrições abertas', soon: 'Em breve', soldout: 'Esgotado', ended: 'Encerrado',
+ }
+ 
+-export const moments: { slot: string; label: string; tone: Tone; ratio: string }[] = []
++export const moments: { slot: string; label: string; tone: Tone; ratio: string }[] = [
++  { slot: 'moment-1', label: 'Parabéns', tone: 'stellar', ratio: 'aspect-[3/4]' },
++  { slot: 'moment-2', label: 'Brincadeiras', tone: 'orbital', ratio: 'aspect-square' },
++  { slot: 'moment-3', label: 'Decoração', tone: 'solar', ratio: 'aspect-[4/5]' },
++  { slot: 'moment-4', label: 'Mesa', tone: 'galactic', ratio: 'aspect-[4/3]' },
++]
+ 
+ export const faq = [
++  { q: 'Como peço um orçamento?', a: 'Pelo planejador de festas você escolhe data, convidados e adicionais e envia a solicitação. Nesta versão demonstrativa, nenhum pedido real é enviado.' },
+   { q: 'Quais serviços o Mima’s oferece?', a: 'Organização de festas infantis completas, alimentação, decoração temática, brinquedos e brincadeiras, monitores, recreacionistas e equipe de atendimento.' },
++  { q: 'Como funcionam os cardápios?', a: 'Existem opções de cardápio, mas o conteúdo oficial ainda será informado pelo Mima’s. Por isso os itens aparecem como “a confirmar”.' },
++  { q: 'Quais são os horários e o telefone?', a: 'Os contatos e horários oficiais estão em validação e serão publicados assim que confirmados.' },
++  { q: 'Os preços e as datas do site são reais?', a: 'Não. Tudo marcado como demonstrativo serve apenas para apresentar como a plataforma funcionará.' },
+ ]
+diff --git a/src/design-system/Section.tsx b/src/design-system/Section.tsx
+index 84a3533..0edc802 100644
+--- a/src/design-system/Section.tsx
++++ b/src/design-system/Section.tsx
+@@ -10,14 +10,15 @@ const tones = {
+   space: 'relative bg-galactic text-white',
+ }
+ 
+-type Props = { id?: string; title: string; tone?: keyof typeof tones; children: ReactNode }
++type Props = { id?: string; eyebrow?: string; title: string; tone?: keyof typeof tones; children: ReactNode }
+ 
+-export function Section({ id, title, tone = 'lunar', children }: Props) {
++export function Section({ id, eyebrow, title, tone = 'lunar', children }: Props) {
+   return (
+     <section id={id} className={`scroll-mt-24 py-20 sm:py-28 ${tones[tone]}`}>
+       {tone === 'space' && <SpaceDecor />}
+       <div className="relative z-10 mx-auto max-w-7xl px-5">
+         <Reveal>
++          {eyebrow && <p className="mb-3 font-display text-sm font-semibold uppercase tracking-[0.2em] opacity-80">{eyebrow}</p>}
+           <h2 className="max-w-3xl text-4xl font-bold leading-[1.05] sm:text-6xl">{title}</h2>
+         </Reveal>
+         <div className="mt-12">{children}</div>
+diff --git a/src/institutional/ComingSoon.tsx b/src/institutional/ComingSoon.tsx
+index dc6d0ac..a1cc4fc 100644
+--- a/src/institutional/ComingSoon.tsx
++++ b/src/institutional/ComingSoon.tsx
+@@ -1,11 +1,14 @@
++import { useLocation } from 'react-router-dom'
+ import { Button } from '../design-system/Button'
+ import { usePageMeta } from '../core/usePageMeta'
+ 
+ export function ComingSoon() {
+-  usePageMeta('Página indisponível', 'Esta página não está disponível no momento.')
++  const { pathname } = useLocation()
++  usePageMeta('Em construção', 'Esta página será construída nas próximas etapas do protótipo.')
+   return (
+     <section className="mx-auto max-w-2xl px-5 py-28 text-center">
+-      <h1 className="text-5xl font-bold text-galactic">Página indisponível</h1>
++      <h1 className="text-5xl font-bold text-galactic">Em construção</h1>
++      <p className="mt-4 text-lg text-deep-space/80">A página <code className="rounded bg-solar/60 px-2">{pathname}</code> será construída nas próximas etapas do protótipo.</p>
+       <div className="mt-8"><Button to="/">Voltar ao início</Button></div>
+     </section>
+   )
+diff --git a/src/institutional/KnowUs.tsx b/src/institutional/KnowUs.tsx
+index 004ab40..9b05ab6 100644
+--- a/src/institutional/KnowUs.tsx
++++ b/src/institutional/KnowUs.tsx
+@@ -8,6 +8,6 @@ import { PlanCta } from './home/PlanCta'
+ import { SpaceExplorer } from './home/SpaceExplorer'
+ 
+ export function KnowUs() {
+-  usePageMeta('Conheça o Mima’s', 'Conheça os serviços e os cardápios do Espaço Mima’s Fest, buffet infantil em Araraquara.')
++  usePageMeta('Conheça o Mima’s', 'Conheça os ambientes, serviços, cardápios e experiências demonstrativas do Mima’s Fest.')
+   return <><Experience /><SpaceExplorer /><Parties /><Menus /><FeaturedEvents /><Moments /><PlanCta /></>
+ }
+diff --git a/src/institutional/home/Experience.tsx b/src/institutional/home/Experience.tsx
+index 9b1bcb3..33d7a62 100644
+--- a/src/institutional/home/Experience.tsx
++++ b/src/institutional/home/Experience.tsx
+@@ -10,9 +10,10 @@ export function Experience() {
+       <ol className="border-t-2 border-deep-space">
+         {pillars.map((p, i) => (
+           <li key={p.title}>
+-            <Reveal delay={i * 0.05} className="grid items-center gap-3 border-b-2 border-deep-space py-7 md:grid-cols-[5rem_1fr]">
++            <Reveal delay={i * 0.05} className="grid items-center gap-3 border-b-2 border-deep-space py-7 md:grid-cols-[5rem_1fr_1.2fr]">
+               <span className={`grid h-12 w-12 place-items-center rounded-full font-display text-xl font-bold ${dot[p.tone]} ${p.tone === 'galactic' || p.tone === 'orbital' ? 'text-white' : 'text-deep-space'}`}>{i + 1}</span>
+               <h3 className="text-3xl font-bold sm:text-4xl">{p.title}</h3>
++              <p className="text-lg text-deep-space/80">{p.text}</p>
+             </Reveal>
+           </li>
+         ))}
+diff --git a/src/institutional/home/FeaturedEvents.tsx b/src/institutional/home/FeaturedEvents.tsx
+index 82e60b8..226e1aa 100644
+--- a/src/institutional/home/FeaturedEvents.tsx
++++ b/src/institutional/home/FeaturedEvents.tsx
+@@ -11,9 +11,9 @@ const pill: Record<EventStatus, string> = {
+ }
+ 
+ export function FeaturedEvents() {
+-  if (events.length === 0) return null
+   return (
+     <Section id="eventos" tone="galactic" title="Campanhas que acompanham o calendário.">
++      <p className="-mt-6 mb-10 max-w-2xl text-white/85">Exemplos demonstrativos de como eventos e campanhas sazonais serão apresentados. Nenhum deles está confirmado.</p>
+       <ul>
+         {events.map((e, i) => (
+           <li key={e.slug}>
+diff --git a/src/institutional/home/Location.tsx b/src/institutional/home/Location.tsx
+index 2e1009d..ce7bbd4 100644
+--- a/src/institutional/home/Location.tsx
++++ b/src/institutional/home/Location.tsx
+@@ -3,19 +3,16 @@ import { Button } from '../../design-system/Button'
+ import { Section } from '../../design-system/Section'
+ 
+ export function Location() {
+-  const address = display(company.address)
+-  const phone = display(company.phone)
+-  const hours = display(company.hours)
+-  const mapsUrl = address ? `https://www.google.com/maps/search/?api=1&query=${encodeURIComponent(address)}` : null
++  const mapsUrl = `https://www.google.com/maps/search/?api=1&query=${encodeURIComponent(display(company.address))}`
+   return (
+     <Section id="localizacao" tone="space" title="Venha conhecer o Mima’s">
+       <div className="grid gap-8 md:grid-cols-2">
+         <address className="space-y-3 text-xl not-italic">
+           <p className="font-display text-3xl font-semibold">{company.name}</p>
+-          {address && <p>{address}</p>}
+-          {phone && <p>Telefone: {phone}</p>}
+-          {hours && <p>Horários: {hours}</p>}
+-          {mapsUrl && <Button href={mapsUrl}>Abrir no mapa</Button>}
++          <p>{display(company.address)}</p>
++          <p>Telefone: {display(company.phone)}</p>
++          <p>Horários: {display(company.hours)}</p>
++          <Button href={mapsUrl}>Abrir no mapa</Button>
+         </address>
+         <div className="relative grid min-h-64 place-items-center overflow-hidden rounded-[2.5rem] border border-stellar/50 bg-orbital" aria-hidden="true">
+           <div className="absolute inset-0 opacity-30 [background:repeating-linear-gradient(45deg,#fff_0_2px,transparent_2px_26px)]" />
+diff --git a/src/institutional/home/Menus.tsx b/src/institutional/home/Menus.tsx
+index 7f1ee0b..a87fa23 100644
+--- a/src/institutional/home/Menus.tsx
++++ b/src/institutional/home/Menus.tsx
+@@ -9,7 +9,7 @@ export function Menus() {
+         {menus.map((m, i) => (
+           <li key={m.id}>
+             <Reveal delay={i * 0.05}>
+-              <div className="group grid items-center gap-2 border-t-2 border-deep-space py-6 transition-colors hover:bg-stellar/20 md:grid-cols-[8rem_1fr] md:px-4">
++              <div className="group grid items-center gap-2 border-t-2 border-deep-space py-6 transition-colors hover:bg-stellar/20 md:grid-cols-[8rem_1fr_auto] md:px-4">
+                 <span className="font-display text-5xl font-bold text-galactic sm:text-6xl">0{i + 1}</span>
+                 <div>
+                   <h3 className="text-2xl font-bold sm:text-3xl">{m.name}</h3>
+diff --git a/src/institutional/home/Moments.tsx b/src/institutional/home/Moments.tsx
+index dd26b0b..6e40af3 100644
+--- a/src/institutional/home/Moments.tsx
++++ b/src/institutional/home/Moments.tsx
+@@ -4,7 +4,6 @@ import { Reveal } from '../../design-system/Reveal'
+ import { Section } from '../../design-system/Section'
+ 
+ export function Moments() {
+-  if (moments.length === 0) return null
+   return (
+     <Section title="Cada festa guarda um sorriso diferente.">
+       <div className="columns-2 gap-5 lg:columns-4">
+@@ -14,6 +13,7 @@ export function Moments() {
+           </Reveal>
+         ))}
+       </div>
++      <p className="mt-2 text-sm text-deep-space/70">Espaço reservado para imagens autorizadas. Fotos identificáveis de crianças só serão usadas com autorização.</p>
+     </Section>
+   )
+ }
+diff --git a/src/institutional/home/Parties.tsx b/src/institutional/home/Parties.tsx
+index ceb206d..f8a8ca7 100644
+--- a/src/institutional/home/Parties.tsx
++++ b/src/institutional/home/Parties.tsx
+@@ -5,7 +5,6 @@ import { Reveal } from '../../design-system/Reveal'
+ import { Section } from '../../design-system/Section'
+ 
+ export function Parties() {
+-  if (partyTypes.length === 0) return null
+   return (
+     <Section id="festas" tone="solar" title="Um jeito de comemorar para cada história.">
+       <div className="grid gap-10 md:grid-cols-3">
+@@ -18,6 +17,7 @@ export function Parties() {
+         ))}
+       </div>
+       <div className="mt-14 flex flex-wrap items-center gap-3">
++        <span className="font-display text-xl font-semibold">Personalize:</span>
+         {customizations.map((c) => (
+           <span key={c} className="rounded-full bg-deep-space px-4 py-1.5 text-sm font-medium text-lunar">{c}</span>
+         ))}
+diff --git a/src/institutional/home/PlanCta.tsx b/src/institutional/home/PlanCta.tsx
+index 77b8a09..b804677 100644
+--- a/src/institutional/home/PlanCta.tsx
++++ b/src/institutional/home/PlanCta.tsx
+@@ -9,9 +9,10 @@ export function PlanCta() {
+       <Sparkle className="absolute right-[12%] top-10 h-14 w-14 animate-float text-solar motion-reduce:animate-none" />
+       <div className="relative mx-auto max-w-3xl px-5 text-center">
+         <h2 className="text-5xl font-bold leading-tight sm:text-7xl">Vamos planejar a festa?</h2>
++        <p className="mx-auto mt-5 max-w-xl text-lg">Escolha data, convidados e adicionais e veja o resumo da sua solicitação em poucos passos.</p>
+         <div className="mt-9 flex flex-wrap justify-center gap-4">
+           <Button to="/festas/planejar">Planejar minha festa</Button>
+-          <Button to="/conheca#cardapios" variant="ghost">Ver cardápios</Button>
++          <Button to="/#cardapios" variant="ghost">Ver cardápios</Button>
+         </div>
+       </div>
+     </section>
+diff --git a/src/institutional/home/ReviewCarousel.tsx b/src/institutional/home/ReviewCarousel.tsx
+index 7ed8589..45179af 100644
+--- a/src/institutional/home/ReviewCarousel.tsx
++++ b/src/institutional/home/ReviewCarousel.tsx
+@@ -3,27 +3,22 @@ import { reviewRepository } from '../../mock-services/reviews'
+ import { Section } from '../../design-system/Section'
+ import { ReviewItem } from './ReviewItem'
+ 
+-const PER_VIEW = 3
+-
+ export function ReviewCarousel() {
+-  const reviews = reviewRepository.list().filter((review) => review.status === 'published')
++  const reviews = reviewRepository.list()
+   const [start, setStart] = useState(0)
+-  if (reviews.length === 0) return null
+-
+-  const visible = Array.from({ length: Math.min(PER_VIEW, reviews.length) }, (_, offset) => reviews[(start + offset) % reviews.length])
+-  const hasMore = reviews.length > PER_VIEW
++  const visible = [0, 1, 2].map((offset) => reviews[(start + offset) % reviews.length])
+   const previous = () => setStart((current) => (current - 1 + reviews.length) % reviews.length)
+   const next = () => setStart((current) => (current + 1) % reviews.length)
+ 
+   return (
+     <Section id="avaliacoes" tone="space" title="Quem vem fala">
+-      {hasMore && (
++      <div className="grid gap-8 md:grid-cols-[1fr_auto] md:items-end">
+         <div className="flex gap-2" aria-label="Navegação das avaliações">
+           <button type="button" onClick={previous} className="grid h-11 w-11 place-items-center rounded-full bg-white text-xl text-deep-space ring-2 ring-stellar" aria-label="Avaliações anteriores">←</button>
+           <button type="button" onClick={next} className="grid h-11 w-11 place-items-center rounded-full bg-solar text-xl text-deep-space" aria-label="Próximas avaliações">→</button>
+         </div>
+-      )}
+-      <div className={`${hasMore ? 'mt-10 ' : ''}grid gap-8 md:grid-cols-3`}>
++      </div>
++      <div className="mt-10 grid gap-8 md:grid-cols-3">
+         {visible.map((review, index) => <div key={review.id} className={index > 0 ? 'hidden md:block' : ''}><ReviewItem review={review} /></div>)}
+       </div>
+     </Section>
+diff --git a/src/institutional/home/ReviewItem.tsx b/src/institutional/home/ReviewItem.tsx
+index 60dc44c..34528c0 100644
+--- a/src/institutional/home/ReviewItem.tsx
++++ b/src/institutional/home/ReviewItem.tsx
+@@ -6,7 +6,7 @@ export function ReviewItem({ review }: { review: Review }) {
+     <article className="flex h-full flex-col border-t border-white/30 pt-5">
+       <StarRating rating={review.rating} />
+       <blockquote className="mt-5 flex-1 font-display text-2xl font-semibold leading-tight">“{review.text}”</blockquote>
+-      <footer className="mt-7 text-sm font-semibold">{review.author}{review.source && <span className="font-normal text-lunar/70"> · {review.source}</span>}</footer>
++      <footer className="mt-7 text-sm font-semibold">{review.author}{review.source && <span className="font-normal text-lunar/70"> · {review.source}</span>}{review.status === 'demo' && <span className="mt-2 block font-normal text-lunar/65">Conteúdo demonstrativo</span>}</footer>
+     </article>
+   )
+ }
+diff --git a/src/institutional/home/SpaceExplorer.tsx b/src/institutional/home/SpaceExplorer.tsx
+index 0e33276..2b5ea7b 100644
+--- a/src/institutional/home/SpaceExplorer.tsx
++++ b/src/institutional/home/SpaceExplorer.tsx
+@@ -7,7 +7,6 @@ import { Section } from '../../design-system/Section'
+ export function SpaceExplorer() {
+   const [active, setActive] = useState(0)
+   const s = spaces[active]
+-  if (!s) return null
+   return (
+     <Section id="espaco" tone="pure" title="Escolha um ambiente e espie por dentro.">
+       <div className="grid items-center gap-10 lg:grid-cols-[1fr_1.3fr]">
+diff --git a/src/institutional/home/VideoEmbed.tsx b/src/institutional/home/VideoEmbed.tsx
+index d4397d0..dbea412 100644
+--- a/src/institutional/home/VideoEmbed.tsx
++++ b/src/institutional/home/VideoEmbed.tsx
+@@ -4,8 +4,9 @@ import { Sparkle } from '../../design-system/Blob'
+ 
+ export function VideoEmbed({ video }: { video: Video }) {
+   const [playRequested, setPlayRequested] = useState(false)
++  const canEmbed = video.status === 'published' && Boolean(video.youtubeId)
+ 
+-  if (playRequested && video.youtubeId) {
++  if (playRequested && canEmbed) {
+     return <iframe className="h-full w-full" src={`https://www.youtube-nocookie.com/embed/${video.youtubeId}?autoplay=1&rel=0`} title={video.title} allow="autoplay; encrypted-media; picture-in-picture" allowFullScreen />
+   }
+ 
+@@ -15,7 +16,8 @@ export function VideoEmbed({ video }: { video: Video }) {
+       <div className="relative px-5 text-center">
+         <Sparkle className="mx-auto h-10 w-10 text-solar" />
+         <p className="mt-3 font-display text-2xl font-semibold">{video.title}</p>
+-        <button type="button" onClick={() => setPlayRequested(true)} className="mt-5 grid h-14 w-14 place-items-center rounded-full bg-solar text-xl text-deep-space transition-transform hover:scale-105" aria-label={`Reproduzir ${video.title}`}>▶</button>
++        {video.status === 'demo' && <p className="mt-2 text-sm text-white/85">Vídeo demonstrativo</p>}
++        {playRequested && !canEmbed ? <p role="status" className="mt-4 rounded-2xl bg-deep-space/30 px-3 py-2 text-sm">Vídeo oficial indisponível neste protótipo.</p> : <button type="button" onClick={() => setPlayRequested(true)} className="mt-5 grid h-14 w-14 place-items-center rounded-full bg-solar text-xl text-deep-space transition-transform hover:scale-105" aria-label={`Reproduzir ${video.title}`}>▶</button>}
+       </div>
+     </div>
+   )
+diff --git a/src/institutional/home/VideoShowcase.tsx b/src/institutional/home/VideoShowcase.tsx
+index 2b29e1b..07e4c4c 100644
+--- a/src/institutional/home/VideoShowcase.tsx
++++ b/src/institutional/home/VideoShowcase.tsx
+@@ -3,27 +3,22 @@ import { videoRepository } from '../../mock-services/videos'
+ import { Section } from '../../design-system/Section'
+ import { VideoEmbed } from './VideoEmbed'
+ 
+-const PER_VIEW = 3
+-
+ export function VideoShowcase() {
+-  const videos = videoRepository.list().filter((video) => video.status === 'published' && video.youtubeId)
++  const videos = videoRepository.list()
+   const [start, setStart] = useState(0)
+-  if (videos.length === 0) return null
+-
+-  const visible = Array.from({ length: Math.min(PER_VIEW, videos.length) }, (_, offset) => videos[(start + offset) % videos.length])
+-  const hasMore = videos.length > PER_VIEW
++  const visible = [0, 1, 2].map((offset) => videos[(start + offset) % videos.length])
+   const previous = () => setStart((current) => (current - 1 + videos.length) % videos.length)
+   const next = () => setStart((current) => (current + 1) % videos.length)
+ 
+   return (
+     <Section id="com-voce" tone="space" title="Mima’s com você">
+-      {hasMore && (
++      <div className="flex items-end justify-between gap-4">
+         <div className="flex gap-2" aria-label="Navegação dos vídeos">
+           <button type="button" onClick={previous} className="grid h-11 w-11 place-items-center rounded-full bg-white text-xl text-deep-space ring-2 ring-stellar" aria-label="Vídeos anteriores">←</button>
+           <button type="button" onClick={next} className="grid h-11 w-11 place-items-center rounded-full bg-solar text-xl text-deep-space" aria-label="Próximos vídeos">→</button>
+         </div>
+-      )}
+-      <div className={`${hasMore ? 'mt-8 ' : ''}grid gap-5 sm:grid-cols-3`}>
++      </div>
++      <div className="mt-8 grid gap-5 sm:grid-cols-3">
+         {visible.map((video, index) => <article key={video.id} className={`aspect-[9/16] overflow-hidden rounded-[2rem] shadow-sm ${index > 0 ? 'hidden sm:block' : ''}`}><VideoEmbed video={video} /></article>)}
+       </div>
+     </Section>
+diff --git a/src/institutional/layout/AnnouncementBar.tsx b/src/institutional/layout/AnnouncementBar.tsx
+index 8c5ca27..12eaeb4 100644
+--- a/src/institutional/layout/AnnouncementBar.tsx
++++ b/src/institutional/layout/AnnouncementBar.tsx
+@@ -3,7 +3,6 @@ import { useActiveCampaign } from '../../campaigns/campaigns'
+ 
+ export function AnnouncementBar() {
+   const { announcement: a } = useActiveCampaign()
+-  if (!a.text) return null
+   return (
+     <div className="bg-deep-space px-4 py-2 text-center text-sm text-lunar">
+       <span>{a.text}</span>
+diff --git a/src/institutional/layout/Footer.tsx b/src/institutional/layout/Footer.tsx
+index 2be3472..1535f69 100644
+--- a/src/institutional/layout/Footer.tsx
++++ b/src/institutional/layout/Footer.tsx
+@@ -4,9 +4,6 @@ import { nav } from '../../core/config/home-content'
+ import { Logo } from '../../design-system/Logo'
+ 
+ export function Footer() {
+-  const address = display(company.address)
+-  const phone = display(company.phone)
+-  const hours = display(company.hours)
+   return (
+     <footer className="bg-deep-space text-lunar">
+       <div className="mx-auto grid max-w-7xl gap-10 px-5 py-16 md:grid-cols-3">
+@@ -23,9 +20,9 @@ export function Footer() {
+         <div>
+           <h2 className="mb-3 font-display text-lg font-semibold text-solar">Contato</h2>
+           <ul className="space-y-2 text-lunar/90">
+-            {address && <li>{address}</li>}
+-            {phone && <li>Telefone: {phone}</li>}
+-            {hours && <li>Horários: {hours}</li>}
++            <li>{display(company.address)}</li>
++            <li>Telefone: {display(company.phone)}</li>
++            <li>Horários: {display(company.hours)}</li>
+             <li><a href={company.instagram} target="_blank" rel="noopener noreferrer" className="underline underline-offset-4 hover:text-solar">Instagram @mimasfest</a></li>
+           </ul>
+         </div>
+diff --git a/src/mock-services/reviews.ts b/src/mock-services/reviews.ts
+index 55afa48..0d4fce2 100644
+--- a/src/mock-services/reviews.ts
++++ b/src/mock-services/reviews.ts
+@@ -4,9 +4,13 @@ export interface ReviewRepository {
+   list(): Review[]
+ }
+ 
+-// Somente avaliações reais e autorizadas. Enquanto a lista estiver vazia, a seção não aparece.
+-// Formato: { id: 'review-1', rating: 5, text: '...', author: 'Nome autorizado', source: null, date: null, order: 1, status: 'published' }
+-const reviews: Review[] = []
++// Textos de interface para demonstração; não representam avaliações reais.
++const reviews: Review[] = [
++  { id: 'review-demo-1', rating: 5, text: 'Espaço reservado para um relato autorizado de uma família sobre a experiência.', author: 'Depoimento demonstrativo', source: null, date: null, order: 1, status: 'demo' },
++  { id: 'review-demo-2', rating: 5, text: 'Aqui poderá aparecer uma avaliação real, após autorização e validação da origem.', author: 'Avaliação demonstrativa', source: null, date: null, order: 2, status: 'demo' },
++  { id: 'review-demo-3', rating: 5, text: 'Um futuro depoimento pode destacar atendimento, recreação ou organização da festa.', author: 'Depoimento demonstrativo', source: null, date: null, order: 3, status: 'demo' },
++  { id: 'review-demo-4', rating: 5, text: 'Conteúdo demonstrativo preparado para receber prova social autêntica e autorizada.', author: 'Avaliação demonstrativa', source: null, date: null, order: 4, status: 'demo' },
++]
+ 
+ export const reviewRepository: ReviewRepository = {
+   list: () => [...reviews].sort((a, b) => a.order - b.order),
+diff --git a/src/mock-services/videos.ts b/src/mock-services/videos.ts
+index 42c2901..4fc32fc 100644
+--- a/src/mock-services/videos.ts
++++ b/src/mock-services/videos.ts
+@@ -4,9 +4,13 @@ export interface VideoRepository {
+   list(): Video[]
+ }
+ 
+-// Somente vídeos autorizados pelo estabelecimento. Enquanto a lista estiver vazia, a seção não aparece.
+-// Formato: { id: 'video-1', youtubeId: 'ID_DO_VIDEO', title: 'Título', thumbnail: null, order: 1, status: 'published' }
+-const videos: Video[] = []
++// Placeholders: substituir somente por vídeos autorizados pelo estabelecimento.
++const videos: Video[] = [
++  { id: 'video-demo-1', youtubeId: null, title: 'Momentos de festa', thumbnail: null, order: 1, status: 'demo' },
++  { id: 'video-demo-2', youtubeId: null, title: 'Brincadeiras e recreação', thumbnail: null, order: 2, status: 'demo' },
++  { id: 'video-demo-3', youtubeId: null, title: 'Detalhes da celebração', thumbnail: null, order: 3, status: 'demo' },
++  { id: 'video-demo-4', youtubeId: null, title: 'Experiência no espaço', thumbnail: null, order: 4, status: 'demo' },
++]
+ 
+ export const videoRepository: VideoRepository = {
+   list: () => [...videos].sort((a, b) => a.order - b.order),

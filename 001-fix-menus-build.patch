@@ -1,0 +1,26 @@
+diff --git a/src/core/config/home-content.ts b/src/core/config/home-content.ts
+index 5497ed8..efb1b48 100644
+--- a/src/core/config/home-content.ts
++++ b/src/core/config/home-content.ts
+@@ -37,7 +37,7 @@ export const partyTypes: { title: string; text: string; tone: Tone }[] = [
+ export const customizations = ['Tema', 'Cardápio', 'Número de convidados', 'Recreação', 'Adicionais']
+ 
+ // Conteúdo dos 4 cardápios ainda não confirmado.
+-export const menus = [
++export const menus: { id: string; name: string; text?: string }[] = [
+   { id: 'a', name: 'Salgados'},
+   { id: 'b', name: 'Churrasco'},
+   { id: 'c', name: 'Boteco'},
+diff --git a/src/institutional/home/Menus.tsx b/src/institutional/home/Menus.tsx
+index 0b82504..8138c22 100644
+--- a/src/institutional/home/Menus.tsx
++++ b/src/institutional/home/Menus.tsx
+@@ -13,7 +13,7 @@ export function Menus() {
+                 <span className="font-display text-5xl font-bold text-galactic sm:text-6xl">0{i + 1}</span>
+                 <div>
+                   <h3 className="text-2xl font-bold sm:text-3xl">{m.name}</h3>
+-                  <p className="text-deep-space/75">{m.text}</p>
++                  {m.text && <p className="text-deep-space/75">{m.text}</p>}
+                 </div>
+                 <span className="w-fit rounded-full bg-solar px-3 py-1 text-sm font-semibold">A confirmar</span>
+               </div>

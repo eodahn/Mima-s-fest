@@ -4,7 +4,7 @@ import { Reveal } from '../../design-system/Reveal'
 
 export function Menus() {
   return (
-    <Section id="cardapios" eyebrow="Cardápios" title="Quatro opções para a mesa da festa.">
+    <Section id="cardapios" title="Quatro opções para a mesa da festa.">
       <ul>
         {menus.map((m, i) => (
           <li key={m.id}>
@@ -13,9 +13,8 @@ export function Menus() {
                 <span className="font-display text-5xl font-bold text-galactic sm:text-6xl">0{i + 1}</span>
                 <div>
                   <h3 className="text-2xl font-bold sm:text-3xl">{m.name}</h3>
-                  <p className="text-deep-space/75">{m.text}</p>
+                  {m.text && <p className="text-deep-space/75">{m.text}</p>}
                 </div>
-                <span className="w-fit rounded-full bg-solar px-3 py-1 text-sm font-semibold">A confirmar</span>
               </div>
             </Reveal>
           </li>

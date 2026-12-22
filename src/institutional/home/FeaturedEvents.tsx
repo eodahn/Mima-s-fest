@@ -12,7 +12,7 @@ const pill: Record<EventStatus, string> = {
 
 export function FeaturedEvents() {
   return (
-    <Section id="eventos" tone="galactic" eyebrow="Eventos em destaque" title="Campanhas que acompanham o calendário.">
+    <Section id="eventos" tone="galactic" title="Campanhas que acompanham o calendário.">
       <p className="-mt-6 mb-10 max-w-2xl text-white/85">Exemplos demonstrativos de como eventos e campanhas sazonais serão apresentados. Nenhum deles está confirmado.</p>
       <ul>
         {events.map((e, i) => (

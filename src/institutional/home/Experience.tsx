@@ -6,7 +6,7 @@ const dot = { galactic: 'bg-galactic', orbital: 'bg-orbital', stellar: 'bg-stell
 
 export function Experience() {
   return (
-    <Section eyebrow="Experiência Mima’s" title="Tudo o que a festa precisa, em um só lugar.">
+    <Section title="Tudo o que a festa precisa, em um só lugar.">
       <ol className="border-t-2 border-deep-space">
         {pillars.map((p, i) => (
           <li key={p.title}>

@@ -5,14 +5,13 @@ import { Section } from '../../design-system/Section'
 export function Location() {
   const mapsUrl = `https://www.google.com/maps/search/?api=1&query=${encodeURIComponent(display(company.address))}`
   return (
-    <Section id="localizacao" tone="space" eyebrow="Localização" title="Venha conhecer o Mima’s.">
+    <Section id="localizacao" tone="space" title="Venha conhecer o Mima’s">
       <div className="grid gap-8 md:grid-cols-2">
         <address className="space-y-3 text-xl not-italic">
           <p className="font-display text-3xl font-semibold">{company.name}</p>
           <p>{display(company.address)}</p>
           <p>Telefone: {display(company.phone)}</p>
           <p>Horários: {display(company.hours)}</p>
-          <p className="text-sm text-lunar/70">Endereço obtido em diretórios públicos, pendente de validação.</p>
           <Button href={mapsUrl}>Abrir no mapa</Button>
         </address>
         <div className="relative grid min-h-64 place-items-center overflow-hidden rounded-[2.5rem] border border-stellar/50 bg-orbital" aria-hidden="true">

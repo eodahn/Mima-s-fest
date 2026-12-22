@@ -27,9 +27,6 @@ export function Footer() {
           </ul>
         </div>
       </div>
-      <p className="border-t border-lunar/15 px-5 py-5 text-center text-xs text-lunar/70">
-        Protótipo demonstrativo. Preços, datas e eventos são fictícios. Informações marcadas como “a confirmar” aguardam validação dos proprietários.
-      </p>
     </footer>
   )
 }

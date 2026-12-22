@@ -11,7 +11,7 @@ export function ReviewCarousel() {
   const next = () => setStart((current) => (current + 1) % reviews.length)
 
   return (
-    <Section id="avaliacoes" tone="space" eyebrow="Prova social" title="Quem vem fala.">
+    <Section id="avaliacoes" tone="space" title="Quem vem fala">
       <div className="grid gap-8 md:grid-cols-[1fr_auto] md:items-end">
         <div className="flex gap-2" aria-label="Navegação das avaliações">
           <button type="button" onClick={previous} className="grid h-11 w-11 place-items-center rounded-full bg-white text-xl text-deep-space ring-2 ring-stellar" aria-label="Avaliações anteriores">←</button>

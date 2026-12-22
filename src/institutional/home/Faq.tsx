@@ -3,7 +3,7 @@ import { Section } from '../../design-system/Section'
 
 export function Faq() {
   return (
-    <Section id="faq" tone="space" eyebrow="Perguntas frequentes" title="Dúvidas de quem organiza a festa.">
+    <Section id="faq" tone="space" title="Perguntas frequentes">
       <div className="max-w-3xl">
         {faq.map((f) => (
           <details key={f.q} className="group border-t border-white/30 py-5 last:border-b">
