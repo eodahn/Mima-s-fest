@@ -31,3 +31,11 @@ export const heroMedia: HeroMediaConfig = {
   titleColor: 'galactic',
   buttonVariant: 'galactic',
 }
+
+export type ViewportMedia = { src: string; alt: string; poster?: string }
+
+// Mídia de cada ambiente em "Explore o espaço" (chave = id em `spaces`, home-content.ts).
+// Formatos aceitos: .mp4, .webm (vídeo com controles) e .gif. Sem entrada, a janela fica vazia.
+// Para trocar: copie o arquivo para /public/media/ambientes/ e preencha a entrada.
+// Exemplo: salao: { src: '/media/ambientes/salao.mp4', alt: 'Salão da festa decorado', poster: '/media/ambientes/salao.jpg' },
+export const spaceMedia: Record<string, ViewportMedia | undefined> = {}

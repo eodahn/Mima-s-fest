@@ -5,7 +5,7 @@ import { Section } from '../../design-system/Section'
 
 export function Moments() {
   return (
-    <Section title="Cada festa guarda um sorriso diferente.">
+    <Section title="Cada detalhe para sua festa ser ainda mais especial.">
       <div className="columns-2 gap-5 lg:columns-4">
         {moments.map((m, i) => (
           <Reveal key={m.slot} delay={i * 0.08} className="mb-5 break-inside-avoid">
@@ -13,7 +13,6 @@ export function Moments() {
           </Reveal>
         ))}
       </div>
-      <p className="mt-2 text-sm text-deep-space/70">Espaço reservado para imagens autorizadas. Fotos identificáveis de crianças só serão usadas com autorização.</p>
     </Section>
   )
 }
